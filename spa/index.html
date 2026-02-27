@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auth0 Email Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 32px;
+      font-size: 14px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 32px;
+      width: 100%;
+      max-width: 520px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      margin-bottom: 16px;
+      color: #555;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .user-info img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+    }
+
+    .user-info .name { font-weight: 600; }
+    .user-info .email { color: #888; font-size: 13px; }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    button:hover { opacity: 0.85; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-login {
+      background: #635dff;
+      color: white;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+    }
+
+    .btn-logout {
+      background: #eee;
+      color: #555;
+    }
+
+    .btn-send {
+      background: #10b981;
+      color: white;
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .log {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border-radius: 12px;
+      padding: 20px;
+      width: 100%;
+      max-width: 520px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .log .time { color: #6c7086; }
+    .log .info { color: #89b4fa; }
+    .log .success { color: #a6e3a1; }
+    .log .error { color: #f38ba8; }
+    .log .warn { color: #f9e2af; }
+
+    #auth-section, #email-section { display: none; }
+  </style>
+</head>
+<body>
+  <h1>Auth0 M2M Email Demo</h1>
+  <p class="subtitle">Multiple-audience token flow for cross-service communication</p>
+
+  <!-- Login card (shown when logged out) -->
+  <div class="card" id="login-section">
+    <h2>Authentication</h2>
+    <p style="color:#888; margin-bottom:20px; font-size:14px;">
+      Log in with your Auth0 account to access the organization API.
+    </p>
+    <button class="btn-login" id="btn-login">Log In with Auth0</button>
+  </div>
+
+  <!-- User info + actions (shown when logged in) -->
+  <div class="card" id="auth-section">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h2 style="margin:0;">Logged In</h2>
+      <button class="btn-logout" id="btn-logout">Log Out</button>
+    </div>
+    <div class="user-info">
+      <img id="user-picture" src="" alt="avatar">
+      <div>
+        <div class="name" id="user-name"></div>
+        <div class="email" id="user-email"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="email-section">
+    <h2>Send Email (SPA &rarr; Email Service)</h2>
+    <div class="form-group">
+      <label>Recipient</label>
+      <input type="email" id="email-to" value="colleague@example.com">
+    </div>
+    <div class="form-group">
+      <label>Subject</label>
+      <input type="text" id="email-subject" value="Hello from the organization">
+    </div>
+    <button class="btn-send" id="btn-send">Send Email</button>
+  </div>
+
+  <!-- Console log -->
+  <div class="log" id="log"></div>
+
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.1/auth0-spa-js.production.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

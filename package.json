@@ -1,0 +1,11 @@
+{
+  "name": "auth0-m2m-email-demo",
+  "version": "1.0.0",
+  "description": "Demo: Auth0 M2M Client Credentials flow for cross-service email access",
+  "private": true,
+  "scripts": {
+    "start:email-service": "cd email-service && node server.js",
+    "start:spa": "npx serve spa -l 3000",
+    "install": "cd ../email-service && npm install"
+  }
+}
