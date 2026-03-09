@@ -18,6 +18,8 @@ app.get('/health', (req, res) => {
     res.json({ status: 'ok', service: 'email-service' });
 });
 
+// Simulated email sending endpoint
+// Here you should implement your actual email sending logic
 app.post('/send', checkJwt, requiredScopes('send:email'), (req, res) => {
     const email = req.auth.payload['https://my-email-ticket.api/email'] || req.auth.payload.email;
     const { to, subject, template, org_id } = req.body;
